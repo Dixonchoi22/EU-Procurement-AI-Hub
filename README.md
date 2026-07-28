@@ -71,7 +71,8 @@ The files must sit **unpacked at the root**. Pages serves `index.html` as it
 finds it and does not extract archives, so a root holding only a `.zip` gives
 Pages nothing to serve and every URL returns 404.
 
-A push made with an automated token does not reliably trigger the Pages build —
-GitHub suppresses those events to avoid loops. If a commit reaches `main` but
-the live site keeps serving the previous version, force a rebuild by re-saving
-the source under Settings → Pages.
+The build is queued, not immediate, and has been seen to start several minutes
+after the push — a site still serving the old version a minute later has not
+necessarily failed. If it has not caught up after that, check Settings → Pages
+for a repository setup error; an invalid custom domain raises a banner there and
+needs clearing before the site will behave.
