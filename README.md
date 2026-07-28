@@ -66,3 +66,12 @@ project/, chats/         original Claude Design handoff bundle (source of truth)
 
 GitHub Pages serves the `main` branch root. Any push to `main` redeploys within
 a minute or two. Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`.
+
+The files must sit **unpacked at the root**. Pages serves `index.html` as it
+finds it and does not extract archives, so a root holding only a `.zip` gives
+Pages nothing to serve and every URL returns 404.
+
+A push made with an automated token does not reliably trigger the Pages build —
+GitHub suppresses those events to avoid loops. If a commit reaches `main` but
+the live site keeps serving the previous version, force a rebuild by re-saving
+the source under Settings → Pages.
