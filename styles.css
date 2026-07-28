@@ -470,10 +470,10 @@ a, button { position: relative; }
 }
 .hero__scrim {
   background: linear-gradient(90deg,
-    rgba(0, 0, 0, .84) 0%,
-    rgba(0, 0, 0, .58) 44%,
-    rgba(0, 0, 0, .10) 74%,
-    rgba(0, 0, 0, .24) 100%);
+    rgba(0, 0, 0, .88) 0%,
+    rgba(0, 0, 0, .74) 42%,
+    rgba(0, 0, 0, .22) 76%,
+    rgba(0, 0, 0, .34) 100%);
 }
 .hero__fade {
   background: linear-gradient(180deg,

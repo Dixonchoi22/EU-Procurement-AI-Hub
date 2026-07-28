@@ -71,10 +71,12 @@
     }
   }
 
-  /* ---------- Scroll progress + hero video scrub ---------- */
+  /* ---------- Scroll progress + hero parallax ---------- */
   var bar = document.getElementById("progress");
   var hero = document.getElementById("top");
-  var video = document.getElementById("hero-video");
+  var heroMedia = document.getElementById("hero-video");
+  /* The hero art is a still now; keep the video path alive in case it goes back. */
+  var video = heroMedia && heroMedia.tagName === "VIDEO" ? heroMedia : null;
 
   if (video) {
     video.muted = true;
@@ -99,19 +101,21 @@
     var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
     if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
 
-    if (!video || reduceMotion || !hero) return;
+    if (!heroMedia || reduceMotion || !hero) return;
 
     var r = hero.getBoundingClientRect();
     var t = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
 
-    video.style.transform = "translate3d(0," + (t * 12).toFixed(2) + "%,0) scale(" + (1 + t * 0.1).toFixed(3) + ")";
-    video.style.opacity = String(0.55 - t * 0.3);
+    heroMedia.style.transform = "translate3d(0," + (t * 12).toFixed(2) + "%,0) scale(" + (1 + t * 0.1).toFixed(3) + ")";
+    heroMedia.style.opacity = String(1 - t * 0.4);
 
-    var d = video.duration;
-    if (d && isFinite(d)) {
-      var seek = Math.min(d - 0.05, t * d);
-      if (Math.abs(video.currentTime - seek) > 0.1) {
-        try { video.currentTime = seek; } catch (err) {}
+    if (video) {
+      var d = video.duration;
+      if (d && isFinite(d)) {
+        var seek = Math.min(d - 0.05, t * d);
+        if (Math.abs(video.currentTime - seek) > 0.1) {
+          try { video.currentTime = seek; } catch (err) {}
+        }
       }
     }
   }

@@ -4,7 +4,7 @@
  *
  *   node build-standalone.js
  *
- * Inlines styles.css, app.js, the gategroup logo and the hero video into one
+ * Inlines styles.css, app.js, the gategroup logo and the hero art into one
  * HTML file that runs offline from any folder, with no server and no assets.
  * Output: EU-Procurement-AI-Hub.html
  */
@@ -22,9 +22,6 @@ let html = read("index.html");
 const css = read("styles.css");
 const js = read("app.js");
 
-const logo = dataUri("assets/gategroup-logo.png", "image/png");
-const video = dataUri("assets/hero-loop.mp4", "video/mp4");
-
 html = html
   // Inline the stylesheet.
   .replace(
@@ -38,14 +35,24 @@ html = html
   )
   // The offline copy IS the download — drop the self-referencing button.
   .replace(/\s*<a class="download[\s\S]*?<\/a>/, "")
-  // Inline the assets.
-  .replace(/assets\/gategroup-logo\.png/g, logo)
-  .replace(/assets\/hero-loop\.mp4/g, video)
   // Mark the build so it is obvious which file you are looking at.
   .replace(
     "<title>EU Procurement AI Hub — gategroup</title>",
     "<title>EU Procurement AI Hub — gategroup (offline copy)</title>"
   );
+
+// Inline the assets. Only the ones the page actually references are read, so
+// swapping the hero between the still and the footage costs nothing here.
+const assets = [
+  ["assets/gategroup-logo.png", "image/png"],
+  ["assets/hero.jpg", "image/jpeg"],
+  ["assets/hero-loop.mp4", "video/mp4"],
+];
+
+for (const [rel, mime] of assets) {
+  if (!html.includes(rel)) continue;
+  html = html.split(rel).join(dataUri(rel, mime));
+}
 
 const out = path.join(root, "EU-Procurement-AI-Hub.html");
 fs.writeFileSync(out, html);
