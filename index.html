@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EU Procurement AI Hub — gategroup</title>
+<meta name="description" content="Launch specialist Copilot Agents, discover practical ways to save time and find the right route for upgraded AI access." />
+<meta name="theme-color" content="#00021c" />
+<link rel="icon" href="assets/gategroup-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HUD overlays -->
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-sweep" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ================= Command sidebar ================= -->
+  <aside class="sidebar">
+    <a href="#top" aria-label="EU Procurement AI Hub — top">
+      <img class="sidebar__logo" src="assets/gategroup-logo.png" alt="gategroup" />
+    </a>
+
+    <div class="workspace clip c10">
+      <div class="workspace__label">// Workspace</div>
+      <div class="workspace__name">EU PROCUREMENT<br />AI HUB</div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a class="nav__link" href="#top"          data-nav="top"><span class="nav__n">00</span>Command</a>
+      <a class="nav__link" href="#agents"       data-nav="agents"><span class="nav__n">01</span>Copilot Agents</a>
+      <a class="nav__link" href="#productivity" data-nav="productivity"><span class="nav__n">02</span>Productivity</a>
+      <a class="nav__link" href="#use-cases"    data-nav="use-cases"><span class="nav__n">03</span>Everyday Uses</a>
+      <a class="nav__link" href="#responsible"  data-nav="responsible"><span class="nav__n">04</span>Responsible Use</a>
+      <a class="nav__link" href="#licence"      data-nav="licence"><span class="nav__n">05</span>Licence</a>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="status clip c8"><span class="dot"></span>4 agents online</div>
+      <a class="sidebar__cta cta clip c9" href="#licence">Request licence <span aria-hidden="true">&rarr;</span></a>
+      <div class="sidebar__note">PROTOTYPE BUILD · AGENT AND PORTAL LINKS AWAITING CONFIGURATION</div>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <div class="main">
+
+    <!-- ---------------- Hero ---------------- -->
+    <section class="hero" id="top">
+      <video class="hero__video" id="hero-video" src="assets/hero-loop.mp4"
+             autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__fade" aria-hidden="true"></div>
+      <div class="hero__warm" aria-hidden="true"></div>
+      <div class="hero__ring" aria-hidden="true"></div>
+      <div class="hero__radar" aria-hidden="true"></div>
+      <div class="hero__glow" id="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero__inner wrap">
+        <div class="hero__badge clip c8"><span aria-hidden="true"></span>EU Procurement · AI Enablement</div>
+        <h1 class="hero__title">Put AI to work on the tasks that <em>matter.</em></h1>
+        <p class="hero__lede">Launch specialist Copilot Agents, discover practical ways to save time and find the right route for upgraded AI access.</p>
+        <div class="hero__ticker" aria-live="off">&gt; <span id="ticker"></span><span class="hero__caret" aria-hidden="true">_</span></div>
+        <div class="hero__actions">
+          <a class="btn-gold cta clip c11" href="#agents">Explore Copilot Agents <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn-ghost cta clip c11" href="#productivity">Improve my productivity</a>
+        </div>
+      </div>
+
+      <!-- Task console -->
+      <div class="console wrap clip c18">
+        <div class="rail" aria-hidden="true"><span></span></div>
+        <div class="console__head">
+          <h2>What would you like help with?</h2>
+          <span class="console__ready"><span class="dot"></span>Procurement AI tools ready</span>
+        </div>
+        <p class="console__sub">Choose a task and we will take you to the most relevant specialist agent.</p>
+
+        <div class="task-grid">
+          <button type="button" class="task clip c12" data-goto="card-contractReview">
+            <span class="glyph glyph--40" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5M9.5 12h6M9.5 16h6"></path></svg></span>
+            <span><strong class="task__title">Review a contract</strong><small class="task__sub">Clauses, risks and obligations</small></span>
+            <span class="task__foot">AGT-01<span class="task__arrow" aria-hidden="true">&rarr;</span></span>
+          </button>
+
+          <button type="button" class="task clip c12" data-goto="card-supplierFinder">
+            <span class="glyph glyph--40" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"></path><path d="m16 16 4 4M8.5 11h5M11 8.5v5"></path></svg></span>
+            <span><strong class="task__title">Find a supplier</strong><small class="task__sub">Options for a category or service</small></span>
+            <span class="task__foot">AGT-02<span class="task__arrow" aria-hidden="true">&rarr;</span></span>
+          </button>
+
+          <button type="button" class="task clip c12" data-goto="card-halalChecker">
+            <span class="glyph glyph--40" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.5 6.2v5.3c0 4.7 3.2 8 7.5 9.5 4.3-1.5 7.5-4.8 7.5-9.5V6.2z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>
+            <span><strong class="task__title">Check a Halal specification</strong><small class="task__sub">Ingredients, claims and review flags</small></span>
+            <span class="task__foot">AGT-03<span class="task__arrow" aria-hidden="true">&rarr;</span></span>
+          </button>
+
+          <button type="button" class="task clip c12" data-goto="card-negotiationAssistant">
+            <span class="glyph glyph--40" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7h8M8 17h8M5 10l-3 2 3 2M19 10l3 2-3 2"></path><path d="M8 12h8"></path></svg></span>
+            <span><strong class="task__title">Prepare a negotiation</strong><small class="task__sub">Objectives, levers and talking points</small></span>
+            <span class="task__foot">AGT-04<span class="task__arrow" aria-hidden="true">&rarr;</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Proof row -->
+      <div class="proof wrap">
+        <div class="proof__item">
+          <span class="glyph glyph--40" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"></path></svg></span>
+          <span><strong class="proof__title">Four specialist agents</strong><span class="proof__sub">Direct routes for defined procurement tasks</span></span>
+        </div>
+        <div class="proof__item">
+          <span class="glyph glyph--40" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M6 16V8M12 16V5M18 16v-4"></path></svg></span>
+          <span><strong class="proof__title">Practical productivity support</strong><span class="proof__sub">Simple techniques that improve everyday work</span></span>
+        </div>
+        <div class="proof__item">
+          <span class="glyph glyph--40" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 14v6h14v-6"></path></svg></span>
+          <span><strong class="proof__title">Clear access route</strong><span class="proof__sub">One place to request an upgraded AI licence</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 01 · Agents ---------------- -->
+    <section class="section wrap" id="agents">
+      <div class="boot" style="margin-bottom: 34px;">
+        <div class="eyebrow">01 // Specialist support</div>
+        <h2 class="section__title">Start with the right Copilot Agent</h2>
+        <p class="section__lede">Each agent is designed around a defined procurement activity, so users can move from question to useful output quickly.</p>
+      </div>
+
+      <div class="agent-grid">
+        <article class="agent boot clip c20" id="card-contractReview"
+                 style="--accent:#f3dd82; --soft:rgba(212,175,55,.12); --line:rgba(212,175,55,.34);">
+          <div class="rail" aria-hidden="true"><span></span></div>
+          <div class="agent__head">
+            <span class="agent__glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5M9.5 12h6M9.5 16h4"></path></svg></span>
+            <span class="agent__code">AGT-01 · Copilot Agent</span>
+          </div>
+          <h3 class="agent__title">Contract Review Agent</h3>
+          <p class="agent__body">Review contract content more efficiently and surface key clauses, obligations and areas requiring attention.</p>
+          <div class="agent__tags">
+            <span class="tag">Clause review</span><span class="tag">Risk flags</span><span class="tag">Summaries</span>
+          </div>
+          <div class="agent__foot">
+            <a class="pending clip c9" href="#" data-link-key="contractReview" aria-disabled="true"><span>Launch link coming soon</span></a>
+            <span class="pending-note">URL placeholder ready</span>
+          </div>
+        </article>
+
+        <article class="agent boot clip c20" id="card-supplierFinder"
+                 style="--accent:#9dc2f5; --soft:rgba(45,94,158,.22); --line:rgba(157,194,245,.3);">
+          <div class="rail" aria-hidden="true"><span></span></div>
+          <div class="agent__head">
+            <span class="agent__glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"></path><path d="m16 16 4 4M8.5 11h5"></path></svg></span>
+            <span class="agent__code">AGT-02 · Copilot Agent</span>
+          </div>
+          <h3 class="agent__title">Supplier Finder</h3>
+          <p class="agent__body">Identify relevant suppliers and quickly understand available options for a category, service or sourcing need.</p>
+          <div class="agent__tags">
+            <span class="tag">Discovery</span><span class="tag">Categories</span><span class="tag">Sourcing</span>
+          </div>
+          <div class="agent__foot">
+            <a class="pending clip c9" href="#" data-link-key="supplierFinder" aria-disabled="true"><span>Launch link coming soon</span></a>
+            <span class="pending-note">URL placeholder ready</span>
+          </div>
+        </article>
+
+        <article class="agent boot clip c20" id="card-halalChecker"
+                 style="--accent:#7fdcb2; --soft:rgba(24,121,78,.24); --line:rgba(127,220,178,.3);">
+          <div class="rail" aria-hidden="true"><span></span></div>
+          <div class="agent__head">
+            <span class="agent__glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.5 6.2v5.3c0 4.7 3.2 8 7.5 9.5 4.3-1.5 7.5-4.8 7.5-9.5V6.2z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>
+            <span class="agent__code">AGT-03 · Copilot Agent</span>
+          </div>
+          <h3 class="agent__title">Halal Specification Checker</h3>
+          <p class="agent__body">Review product specifications and highlight ingredients, statements or content that may require further Halal assessment.</p>
+          <div class="agent__tags">
+            <span class="tag">Pre-checks</span><span class="tag">Ingredients</span><span class="tag">Review flags</span>
+          </div>
+          <div class="agent__foot">
+            <a class="pending clip c9" href="#" data-link-key="halalChecker" aria-disabled="true"><span>Launch link coming soon</span></a>
+            <span class="pending-note">URL placeholder ready</span>
+          </div>
+        </article>
+
+        <article class="agent boot clip c20" id="card-negotiationAssistant"
+                 style="--accent:#d3aef0; --soft:rgba(123,63,161,.26); --line:rgba(211,174,240,.3);">
+          <div class="rail" aria-hidden="true"><span></span></div>
+          <div class="agent__head">
+            <span class="agent__glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7h8M8 17h8M5 10l-3 2 3 2M19 10l3 2-3 2"></path><path d="M8 12h8"></path></svg></span>
+            <span class="agent__code">AGT-04 · Copilot Agent</span>
+          </div>
+          <h3 class="agent__title">Negotiation Assistant</h3>
+          <p class="agent__body">Prepare for supplier discussions with clearer objectives, potential levers, questions and structured talking points.</p>
+          <div class="agent__tags">
+            <span class="tag">Strategy</span><span class="tag">Levers</span><span class="tag">Talking points</span>
+          </div>
+          <div class="agent__foot">
+            <a class="pending clip c9" href="#" data-link-key="negotiationAssistant" aria-disabled="true"><span>Launch link coming soon</span></a>
+            <span class="pending-note">URL placeholder ready</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="steps boot">
+        <div class="step">
+          <span class="step__n clip c7">1</span>
+          <span><strong class="step__title">Choose the task</strong><span class="step__body">Start with the agent that matches your need.</span></span>
+        </div>
+        <div class="step">
+          <span class="step__n clip c7">2</span>
+          <span><strong class="step__title">Provide the context</strong><span class="step__body">Give the agent the information needed to help.</span></span>
+        </div>
+        <div class="step">
+          <span class="step__n clip c7">3</span>
+          <span><strong class="step__title">Review the output</strong><span class="step__body">Check accuracy and apply professional judgement.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 02 · Productivity ---------------- -->
+    <section class="section--band" id="productivity">
+      <div class="wrap">
+        <div class="boot" style="margin-bottom: 30px;">
+          <div class="eyebrow">02 // Work smarter</div>
+          <h2 class="section__title">Top tips for everyday productivity</h2>
+          <p class="section__lede">Simple habits that improve the quality of Copilot and ChatGPT output without requiring technical expertise.</p>
+        </div>
+
+        <div class="tabs boot" role="tablist" aria-label="Productivity tips">
+          <button type="button" class="tab hudbtn clip c11" role="tab" id="tab-better-requests"  aria-controls="panel-better-requests"  aria-selected="true"  data-tab="better-requests"><span class="tab__n">01</span>Ask better questions</button>
+          <button type="button" class="tab hudbtn clip c11" role="tab" id="tab-work-with-content" aria-controls="panel-work-with-content" aria-selected="false" data-tab="work-with-content"><span class="tab__n">02</span>Work with content</button>
+          <button type="button" class="tab hudbtn clip c11" role="tab" id="tab-improve-output"    aria-controls="panel-improve-output"    aria-selected="false" data-tab="improve-output"><span class="tab__n">03</span>Improve the output</button>
+          <button type="button" class="tab hudbtn clip c11" role="tab" id="tab-choose-tool"       aria-controls="panel-choose-tool"       aria-selected="false" data-tab="choose-tool"><span class="tab__n">04</span>Choose the right tool</button>
+        </div>
+
+        <div class="panel-layout">
+          <!-- Panel 01 -->
+          <div class="panel" id="panel-better-requests" role="tabpanel" aria-labelledby="tab-better-requests">
+            <div class="panel__feature clip c20">
+              <div class="panel__kicker">Better inputs</div>
+              <h3 class="panel__heading">Give the AI a clear brief.</h3>
+              <p class="panel__copy">Good results usually come from relevant context, not complicated prompt formulas.</p>
+              <div class="panel__example"><strong>Try this</strong>&ldquo;Help me prepare a concise supplier update for a senior stakeholder. Focus on the decision needed, the main risk and the recommended next step.&rdquo;</div>
+            </div>
+            <div class="panel__cards">
+              <div class="tip"><div class="tip__n clip c6">01</div><h3>Start with the goal</h3><p>Explain what you need to achieve, not just what you want the AI to write.</p></div>
+              <div class="tip"><div class="tip__n clip c6">02</div><h3>Add useful context</h3><p>Include the audience, background, deadline and anything the response must take into account.</p></div>
+              <div class="tip"><div class="tip__n clip c6">03</div><h3>Specify the format</h3><p>Ask for a table, email, summary, slide outline or action list that is immediately usable.</p></div>
+              <div class="tip"><div class="tip__n clip c6">04</div><h3>Ask AI to build the prompt</h3><p>Describe the task and ask the AI to improve the prompt before it starts the work.</p></div>
+            </div>
+          </div>
+
+          <!-- Panel 02 -->
+          <div class="panel" id="panel-work-with-content" role="tabpanel" aria-labelledby="tab-work-with-content" hidden>
+            <div class="panel__feature clip c20">
+              <div class="panel__kicker">Use real material</div>
+              <h3 class="panel__heading">Make AI your working partner.</h3>
+              <p class="panel__copy">It becomes more useful when you give it material to organise, compare, simplify or challenge.</p>
+              <div class="panel__example"><strong>Try this</strong>&ldquo;Review these notes and produce the five decisions, named owners, deadlines and any unresolved questions.&rdquo;</div>
+            </div>
+            <div class="panel__cards">
+              <div class="tip"><div class="tip__n clip c6">01</div><h3>Summarise with purpose</h3><p>Ask for decisions, risks, deadlines and actions rather than a generic summary.</p></div>
+              <div class="tip"><div class="tip__n clip c6">02</div><h3>Compare documents</h3><p>Identify differences, missing information, conflicting statements and follow-up points.</p></div>
+              <div class="tip"><div class="tip__n clip c6">03</div><h3>Turn notes into output</h3><p>Convert rough notes into actions, an email, a briefing note or a status update.</p></div>
+              <div class="tip"><div class="tip__n clip c6">04</div><h3>Stay grounded</h3><p>Provide the source material and ask the AI not to introduce unsupported facts.</p></div>
+            </div>
+          </div>
+
+          <!-- Panel 03 -->
+          <div class="panel" id="panel-improve-output" role="tabpanel" aria-labelledby="tab-improve-output" hidden>
+            <div class="panel__feature clip c20">
+              <div class="panel__kicker">Refine and challenge</div>
+              <h3 class="panel__heading">Do not stop at the first answer.</h3>
+              <p class="panel__copy">Use follow-up instructions to make the response clearer, stronger and better suited to the audience.</p>
+              <div class="panel__example"><strong>Try this</strong>&ldquo;Now challenge the assumptions, remove repetition and rewrite this for an executive audience in half the length.&rdquo;</div>
+            </div>
+            <div class="panel__cards">
+              <div class="tip"><div class="tip__n clip c6">01</div><h3>Ask for a stronger version</h3><p>Request a clearer, shorter, more commercial or more senior-friendly response.</p></div>
+              <div class="tip"><div class="tip__n clip c6">02</div><h3>Ask it to challenge you</h3><p>Use questions such as &ldquo;What am I missing?&rdquo; or &ldquo;Which assumption is weakest?&rdquo;</p></div>
+              <div class="tip"><div class="tip__n clip c6">03</div><h3>Request alternatives</h3><p>Compare two or three materially different approaches before choosing a direction.</p></div>
+              <div class="tip"><div class="tip__n clip c6">04</div><h3>Apply your judgement</h3><p>Check facts, remove inaccuracies and ensure the output reflects your professional view.</p></div>
+            </div>
+          </div>
+
+          <!-- Panel 04 -->
+          <div class="panel" id="panel-choose-tool" role="tabpanel" aria-labelledby="tab-choose-tool" hidden>
+            <div class="panel__feature clip c20">
+              <div class="panel__kicker">Match tool to task</div>
+              <h3 class="panel__heading">Choose based on the work.</h3>
+              <p class="panel__copy">Specialist agents are best for defined procurement tasks; general AI tools support broader productivity.</p>
+              <div class="panel__example"><strong>Simple rule</strong>Use an agent when the task matches its purpose. Use Copilot or ChatGPT for broader drafting, analysis and ideation.</div>
+            </div>
+            <div class="panel__cards">
+              <div class="tip"><div class="tip__n clip c6">01</div><h3>Use a specialist agent</h3><p>Choose one of the four agents when your task matches its defined procurement purpose.</p></div>
+              <div class="tip"><div class="tip__n clip c6">02</div><h3>Use Microsoft 365 Copilot</h3><p>Work directly with content in Outlook, Teams, Word, PowerPoint and Excel, subject to access.</p></div>
+              <div class="tip"><div class="tip__n clip c6">03</div><h3>Use ChatGPT for broad thinking</h3><p>Structure ideas, improve communication, explore options and develop draft content in an approved environment.</p></div>
+              <div class="tip"><div class="tip__n clip c6">04</div><h3>Request access when justified</h3><p>Submit a licence request where premium capability would materially improve your work.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 03 · Everyday uses ---------------- -->
+    <section class="section wrap" id="use-cases">
+      <div class="boot" style="margin-bottom: 26px;">
+        <div class="eyebrow">03 // Practical starting points</div>
+        <h2 class="section__title">Everyday ways to use AI</h2>
+        <p class="section__lede">Filter by the type of work, then open a card to see a useful way to frame the task.</p>
+      </div>
+
+      <div class="filterbar boot">
+        <div class="filters" id="filters">
+          <button type="button" class="filter hudbtn clip c8" data-filter="all"     aria-pressed="true">All</button>
+          <button type="button" class="filter hudbtn clip c8" data-filter="write"   aria-pressed="false">Write</button>
+          <button type="button" class="filter hudbtn clip c8" data-filter="analyse" aria-pressed="false">Analyse</button>
+          <button type="button" class="filter hudbtn clip c8" data-filter="create"  aria-pressed="false">Create</button>
+          <button type="button" class="filter hudbtn clip c8" data-filter="decide"  aria-pressed="false">Decide</button>
+        </div>
+        <span class="filterbar__hint">Select a card to reveal an approach</span>
+      </div>
+
+      <div class="case-grid" id="cases">
+        <button type="button" class="case clip c16" data-cat="write" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"></path><path d="m4 7 8 6 8-6"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Draft and improve emails</strong>
+          <span class="case__body">Create a clear first draft, adjust tone or make requests more action-focused.</span>
+          <span class="case__detail"><span>Ask the AI to define the recipient, desired action, tone and maximum length before drafting.</span></span>
+        </button>
+
+        <button type="button" class="case clip c16" data-cat="analyse" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Summarise meetings</strong>
+          <span class="case__body">Turn notes or transcripts into decisions, owners, actions and deadlines.</span>
+          <span class="case__detail"><span>Ask for a table with decision, action, owner, deadline and unresolved question columns.</span></span>
+        </button>
+
+        <button type="button" class="case clip c16" data-cat="create" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h5"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Structure presentations</strong>
+          <span class="case__body">Develop a storyline and improve how a proposal or business case is communicated.</span>
+          <span class="case__detail"><span>Start with the audience, decision required and three strongest pieces of supporting evidence.</span></span>
+        </button>
+
+        <button type="button" class="case clip c16" data-cat="analyse" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V8M10 18V4M16 18v-7M22 18H2"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Analyse information</strong>
+          <span class="case__body">Identify themes, gaps, risks and inconsistencies across documents or data.</span>
+          <span class="case__detail"><span>Ask the AI to separate evidence, assumptions, risks and missing information.</span></span>
+        </button>
+
+        <button type="button" class="case clip c16" data-cat="create" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Support Excel work</strong>
+          <span class="case__body">Explain formulas, suggest structures and help troubleshoot errors.</span>
+          <span class="case__detail"><span>Describe the current columns, desired result and one example row so the formula can be tested.</span></span>
+        </button>
+
+        <button type="button" class="case clip c16" data-cat="decide" aria-expanded="false">
+          <span class="case__head">
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18 10 12l4 4 6-8"></path><path d="M15 8h5v5"></path></svg></span>
+            <span class="case__plus" aria-hidden="true">+</span>
+          </span>
+          <strong class="case__title">Develop recommendations</strong>
+          <span class="case__body">Explore options, compare trade-offs and convert analysis into next steps.</span>
+          <span class="case__detail"><span>Ask for options against clear criteria, then request a recommendation with risks and mitigations.</span></span>
+        </button>
+      </div>
+
+      <div class="boost boot clip c18">
+        <div class="rail" aria-hidden="true"><span></span></div>
+        <div class="boost__lead">
+          <span class="boost__glyph clip c10" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 1.3 4.2L17.5 8.5l-4.2 1.3L12 14l-1.3-4.2-4.2-1.3 4.2-1.3z"></path><path d="m18 14 .8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"></path></svg></span>
+          <span><strong class="boost__title">Let the AI improve your prompt</strong><span class="boost__text">Help me create the best possible prompt for this task. Ask me the questions you need before producing the final prompt.</span></span>
+        </div>
+        <button type="button" class="boost__btn hudbtn clip c10" id="copy-tip">Copy tip</button>
+      </div>
+    </section>
+
+    <!-- ---------------- 04 · Responsible use ---------------- -->
+    <section class="section--band" id="responsible">
+      <div class="wrap">
+        <div class="boot" style="margin-bottom: 30px;">
+          <div class="eyebrow">04 // Use responsibly</div>
+          <h2 class="section__title">Four checks before you use AI</h2>
+          <p class="section__lede">AI can accelerate work, but responsibility for the final output remains with the user.</p>
+        </div>
+
+        <div class="guard-grid">
+          <article class="guard boot clip c16">
+            <span class="guard__ghost" aria-hidden="true">01</span>
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.5 6.2v5.3c0 4.7 3.2 8 7.5 9.5 4.3-1.5 7.5-4.8 7.5-9.5V6.2z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>
+            <h3>Use approved tools</h3>
+            <p>Only use AI services that are permitted for your work and follow applicable company guidance.</p>
+          </article>
+
+          <article class="guard boot clip c16">
+            <span class="guard__ghost" aria-hidden="true">02</span>
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10h14v10H5z"></path><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
+            <h3>Protect information</h3>
+            <p>Do not share sensitive information unless the tool and use case are explicitly approved.</p>
+          </article>
+
+          <article class="guard boot clip c16">
+            <span class="guard__ghost" aria-hidden="true">03</span>
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"></path><path d="m16 16 4 4M8.5 11h5"></path></svg></span>
+            <h3>Check the facts</h3>
+            <p>Verify important claims, calculations, sources and any information that affects a decision.</p>
+          </article>
+
+          <article class="guard boot clip c16">
+            <span class="guard__ghost" aria-hidden="true">04</span>
+            <span class="glyph glyph--44" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M7 7h10M7 17h10"></path></svg></span>
+            <h3>Apply judgement</h3>
+            <p>Treat AI output as support. You remain accountable for the decision and final communication.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 05 · Licence ---------------- -->
+    <section class="section wrap" id="licence" style="padding: 88px 0;">
+      <div class="licence boot clip c26">
+        <div class="rail" aria-hidden="true"><span></span></div>
+        <div class="licence__copy">
+          <div class="eyebrow licence__eyebrow">05 // Premium AI access</div>
+          <h2 class="licence__title">Need an upgraded licence?</h2>
+          <p class="licence__body">Where additional AI capability supports a clear business need, submit a request through the review portal. Requests can be assessed against the use case, expected value and available licences.</p>
+        </div>
+        <div class="licence__action">
+          <a class="licence__btn pending clip c11" href="#" data-link-key="licenceRequest" aria-disabled="true">Request portal link coming soon</a>
+          <span class="licence__note">Portal placeholder ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- Footer ---------------- -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__brand">
+          <img class="site-footer__logo" src="assets/gategroup-logo.png" alt="gategroup" />
+          <span class="site-footer__line">EU Procurement AI Hub · A practical starting point for approved AI use</span>
+        </div>
+        <div class="site-footer__right">
+          <a class="download hudbtn clip c8" href="EU-Procurement-AI-Hub.html" download="EU-Procurement-AI-Hub.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+            Download offline copy
+          </a>
+          <span class="site-footer__meta">Interactive prototype · Links awaiting configuration</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
